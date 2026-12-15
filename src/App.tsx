@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react';
 import rawSources from './data/sources.json';
 import type { HistoricalSource } from './types/source';
 import { SourceCard } from './components/SourceCard';
+import { Bookshelf } from './components/Bookshelf';
 
 const SOURCES = rawSources as HistoricalSource[];
 
@@ -55,7 +56,7 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f5] text-[#1f1d1a]">
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-12 pb-16 sm:px-6 sm:pt-16">
         {/* 标题区 */}
         <header className="text-center">
           <div className="inline-block border-y border-[#d8cfc0] px-4 py-1 text-xs tracking-[0.25em] text-[#766f65]">
@@ -112,25 +113,7 @@ export function App() {
         {/* 结果或空状态 */}
         <section className="mt-8">
           {!normalizedQuery ? (
-            <div className="rounded-xl border border-dashed border-[#ded6c8] bg-[#fffdf9]/60 p-6 text-center">
-              <p className="text-sm text-[#5c564e]">
-                已收录 <span className="font-medium text-[#1f1d1a]">{SOURCES.length}</span> 部中国古代史高频核心典籍
-              </p>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
-                <span className="inline-flex items-center gap-1.5 text-[#235d47]">
-                  <span className="h-2 w-2 rounded-full bg-[#235d47]" />
-                  可直接引用（正史 / 原始档案）
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#9a5b13]">
-                  <span className="h-2 w-2 rounded-full bg-[#9a5b13]" />
-                  建议溯源（纪事本末 / 类书 / 转引）
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#a6342a]">
-                  <span className="h-2 w-2 rounded-full bg-[#a6342a]" />
-                  不可作信史（伪书 / 演义）
-                </span>
-              </div>
-            </div>
+            <Bookshelf sources={SOURCES} onSelectBook={setQuery} />
           ) : results.length > 0 ? (
             <div className="space-y-4">
               <div className="text-xs text-[#766f65]">
