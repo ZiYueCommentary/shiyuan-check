@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-paper: #faf8f5;
+    --bg-card: #fffdf9;
+    --ink-primary: #1f1d1a;
+    --ink-secondary: #5c564e;
+    --border-warm: #e6dfd3;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-sc {
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+}
