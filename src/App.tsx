@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { Filter, RotateCcw, Search, X } from 'lucide-react';
 import rawSources from './data/sources.json';
-import type { HistoricalSource } from './types/source';
+import type { CitationVerdict, HistoricalSource } from './types/source';
 import { SourceCard } from './components/SourceCard';
 import { Bookshelf } from './components/Bookshelf';
 
@@ -16,12 +16,63 @@ const QUICK_EXAMPLES = [
   '三国演义',
 ];
 
+type VerdictFilter = 'all' | CitationVerdict;
+type GenreCategory =
+  | 'all'
+  | 'zhengshi'
+  | 'benmo'
+  | 'biannian'
+  | 'zhengshu'
+  | 'leishu'
+  | 'biji'
+  | 'weiyanyi';
+
+const VERDICT_OPTIONS: { value: VerdictFilter; label: string; dotClass?: string }[] = [
+  { value: 'all', label: '全部状态' },
+  { value: 'direct', label: '可直接引用', dotClass: 'bg-[#235d47]' },
+  { value: 'trace', label: '建议溯源', dotClass: 'bg-[#9a5b13]' },
+  { value: 'avoid', label: '不可作信史', dotClass: 'bg-[#a6342a]' },
+];
+
+const GENRE_OPTIONS: { value: GenreCategory; label: string }[] = [
+  { value: 'all', label: '全部体例' },
+  { value: 'zhengshi', label: '纪传体正史' },
+  { value: 'benmo', label: '纪事本末体' },
+  { value: 'biannian', label: '编年体 / 实录' },
+  { value: 'zhengshu', label: '政书 / 会要' },
+  { value: 'leishu', label: '类书' },
+  { value: 'biji', label: '方志 / 笔记' },
+  { value: 'weiyanyi', label: '伪书 / 演义' },
+];
+
+function matchGenreCategory(genre: string, category: GenreCategory): boolean {
+  if (category === 'all') return true;
+  switch (category) {
+    case 'zhengshi':
+      return genre.includes('纪传体');
+    case 'benmo':
+      return genre.includes('纪事本末体');
+    case 'biannian':
+      return genre.includes('编年体') || genre.includes('汇编');
+    case 'zhengshu':
+      return genre.includes('政书');
+    case 'leishu':
+      return genre.includes('类书');
+    case 'biji':
+      return genre.includes('方志') || genre.includes('地理') || genre.includes('笔记') || genre.includes('志人小说');
+    case 'weiyanyi':
+      return genre.includes('伪书') || genre.includes('演义');
+  }
+}
+
 function normalizeQuery(input: string): string {
   return input.replace(/[《》\s]/g, '').toLowerCase();
 }
 
 export function App() {
   const [query, setQuery] = useState('');
+  const [verdictFilter, setVerdictFilter] = useState<VerdictFilter>('all');
+  const [genreFilter, setGenreFilter] = useState<GenreCategory>('all');
 
   const availableTitles = useMemo(
     () => new Set(SOURCES.map((s) => s.title)),
@@ -29,11 +80,21 @@ export function App() {
   );
 
   const normalizedQuery = normalizeQuery(query);
+  const hasActiveFilter = verdictFilter !== 'all' || genreFilter !== 'all';
+  const showResults = Boolean(normalizedQuery) || hasActiveFilter;
 
   const results = useMemo(() => {
-    if (!normalizedQuery) return [];
+    if (!showResults) return [];
 
     return SOURCES.filter((item) => {
+      if (verdictFilter !== 'all' && item.verdict !== verdictFilter) {
+        return false;
+      }
+      if (!matchGenreCategory(item.genre, genreFilter)) {
+        return false;
+      }
+      if (!normalizedQuery) return true;
+
       const fields = [
         item.title,
         ...item.aliases,
@@ -45,6 +106,7 @@ export function App() {
         normalizeQuery(field).includes(normalizedQuery)
       );
     }).sort((a, b) => {
+      if (!normalizedQuery) return 0;
       const aExact = normalizeQuery(a.title) === normalizedQuery ? 0 : 1;
       const bExact = normalizeQuery(b.title) === normalizedQuery ? 0 : 1;
       if (aExact !== bExact) return aExact - bExact;
@@ -52,7 +114,19 @@ export function App() {
       const bStarts = normalizeQuery(b.title).startsWith(normalizedQuery) ? 0 : 1;
       return aStarts - bStarts;
     });
-  }, [normalizedQuery]);
+  }, [showResults, verdictFilter, genreFilter, normalizedQuery]);
+
+  const handleSelectBook = (title: string) => {
+    setVerdictFilter('all');
+    setGenreFilter('all');
+    setQuery(title);
+  };
+
+  const resetAll = () => {
+    setQuery('');
+    setVerdictFilter('all');
+    setGenreFilter('all');
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f5] text-[#1f1d1a]">
@@ -70,8 +144,8 @@ export function App() {
           </p>
         </header>
 
-        {/* 搜索框 */}
-        <section className="mt-8">
+        {/* 搜索框与筛选器 */}
+        <section className="mt-8 space-y-3.5">
           <div className="relative">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8c8478]" />
             <input
@@ -95,25 +169,86 @@ export function App() {
           </div>
 
           {/* 快捷示例 */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-xs text-[#766f65]">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-[#766f65]">
             <span>常查示例：</span>
             {QUICK_EXAMPLES.map((title) => (
               <button
                 key={title}
                 type="button"
-                onClick={() => setQuery(title)}
+                onClick={() => handleSelectBook(title)}
                 className="rounded-md border border-[#e6dfd3] bg-[#fffdf9] px-2.5 py-1 text-[#5c564e] transition hover:border-[#bcae97] hover:text-[#1f1d1a] cursor-pointer"
               >
                 《{title}》
               </button>
             ))}
           </div>
+
+          {/* 筛选栏：可引用性 + 体例 */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#e6dfd3] bg-[#fffdf9] px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 inline-flex items-center gap-1 text-xs text-[#766f65]">
+                <Filter className="h-3.5 w-3.5" />
+                筛选：
+              </span>
+              {VERDICT_OPTIONS.map((opt) => {
+                const active = verdictFilter === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setVerdictFilter(opt.value)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition cursor-pointer ${
+                      active
+                        ? 'border-[#1f1d1a] bg-[#1f1d1a] text-[#fffdf9]'
+                        : 'border-[#e6dfd3] bg-[#faf8f5] text-[#5c564e] hover:border-[#c8beae] hover:text-[#1f1d1a]'
+                    }`}
+                  >
+                    {opt.dotClass && (
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          active ? 'bg-[#fffdf9]' : opt.dotClass
+                        }`}
+                      />
+                    )}
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <select
+                value={genreFilter}
+                onChange={(e) => setGenreFilter(e.target.value as GenreCategory)}
+                aria-label="按体例筛选"
+                className="rounded-lg border border-[#dfd7c9] bg-[#faf8f5] px-2.5 py-1 text-xs text-[#1f1d1a] outline-none transition focus:border-[#9a5b13] cursor-pointer"
+              >
+                {GENRE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+
+              {(hasActiveFilter || query) && (
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  title="重置筛选与搜索"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#e6dfd3] px-2 py-1 text-xs text-[#766f65] transition hover:bg-[#f3efe7] hover:text-[#1f1d1a] cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>重置</span>
+                </button>
+              )}
+            </div>
+          </div>
         </section>
 
-        {/* 结果或空状态 */}
+        {/* 书架或筛选/搜索结果 */}
         <section className="mt-8">
-          {!normalizedQuery ? (
-            <Bookshelf sources={SOURCES} onSelectBook={setQuery} />
+          {!showResults ? (
+            <Bookshelf sources={SOURCES} onSelectBook={handleSelectBook} />
           ) : results.length > 0 ? (
             <div className="space-y-4">
               <div className="text-xs text-[#766f65]">
@@ -123,7 +258,7 @@ export function App() {
                 <SourceCard
                   key={source.id}
                   source={source}
-                  onSelectTitle={setQuery}
+                  onSelectTitle={handleSelectBook}
                   availableTitles={availableTitles}
                 />
               ))}
@@ -131,12 +266,10 @@ export function App() {
           ) : (
             <div className="rounded-xl border border-[#e6dfd3] bg-[#fffdf9] p-8 text-center">
               <p className="font-serif-sc text-base font-medium text-[#1f1d1a]">
-                暂未收录与「{query.trim()}」相关的文献
+                暂未找到符合当前条件的文献
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[#766f65]">
-                当前知识库聚焦于常见正史、纪事本末体、政书、类书及典型伪书演义。
-                <br />
-                若为二手编纂或辑录文献，学术规范通常建议追查其所据之原始正史或档案。
+                可以尝试清空关键词或切换筛选条件。
               </p>
             </div>
           )}
