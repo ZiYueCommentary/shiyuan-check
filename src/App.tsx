@@ -120,8 +120,15 @@ export function App() {
           <div className="inline-block border-y border-[#d8cfc0] px-4 py-1 text-xs tracking-[0.25em] text-[#766f65]">
             史料引用核查
           </div>
-          <h1 className="font-serif-sc mt-4 text-3xl sm:text-4xl font-bold tracking-wider text-[#1f1d1a]">
-            史源鉴
+          <h1 className="mt-4">
+            <button
+              type="button"
+              onClick={resetAll}
+              title="回到首页"
+              className="font-serif-sc text-3xl sm:text-4xl font-bold tracking-wider text-[#1f1d1a] transition-colors hover:text-[#9a5b13] cursor-pointer"
+            >
+              史源鉴
+            </button>
           </h1>
           <p className="mt-2.5 text-sm text-[#5c564e]">
             查询古代文献体例与史源属性，辨析能否直接作为学术参考文献引用
