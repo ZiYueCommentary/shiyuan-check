@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Filter, RotateCcw, Search, X } from 'lucide-react';
 import rawSources from './data/sources.json';
 import type {
@@ -42,23 +42,94 @@ const GENRE_OPTIONS: { value: GenreFilter; label: string }[] = [
   { value: 'weiyanyi', label: '伪书 / 演义' },
 ];
 
+const VALID_VERDICTS = new Set<string>(['direct', 'trace', 'avoid']);
+const VALID_GENRES = new Set<string>([
+  'zhengshi',
+  'benmo',
+  'biannian',
+  'zhengshu',
+  'leishu',
+  'biji',
+  'weiyanyi',
+]);
+
+interface UrlState {
+  query: string;
+  verdictFilter: VerdictFilter;
+  genreFilter: GenreFilter;
+  browseAll: boolean;
+}
+
+function readUrlState(): UrlState {
+  if (typeof window === 'undefined') {
+    return { query: '', verdictFilter: 'all', genreFilter: 'all', browseAll: false };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q') ?? '';
+  const v = params.get('verdict') ?? 'all';
+  const g = params.get('genre') ?? 'all';
+  const all = params.get('all') === '1';
+
+  return {
+    query: q,
+    verdictFilter: VALID_VERDICTS.has(v) ? (v as VerdictFilter) : 'all',
+    genreFilter: VALID_GENRES.has(g) ? (g as GenreFilter) : 'all',
+    browseAll: all,
+  };
+}
+
+function writeUrlState(state: UrlState, replace = false) {
+  if (typeof window === 'undefined') return;
+  const params = new URLSearchParams();
+  if (state.query.trim()) params.set('q', state.query.trim());
+  if (state.verdictFilter !== 'all') params.set('verdict', state.verdictFilter);
+  if (state.genreFilter !== 'all') params.set('genre', state.genreFilter);
+  if (state.browseAll) params.set('all', '1');
+
+  const qs = params.toString();
+  const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+  const currentUrl = `${window.location.pathname}${window.location.search}`;
+  if (nextUrl === currentUrl) return;
+
+  if (replace) {
+    window.history.replaceState(null, '', nextUrl);
+  } else {
+    window.history.pushState(null, '', nextUrl);
+  }
+}
+
 function normalizeQuery(input: string): string {
   return input.replace(/[《》\s]/g, '').toLowerCase();
 }
 
 export function App() {
-  const [query, setQuery] = useState('');
-  const [verdictFilter, setVerdictFilter] = useState<VerdictFilter>('all');
-  const [genreFilter, setGenreFilter] = useState<GenreFilter>('all');
+  const initial = useMemo(() => readUrlState(), []);
+  const [query, setQuery] = useState(initial.query);
+  const [verdictFilter, setVerdictFilter] = useState<VerdictFilter>(initial.verdictFilter);
+  const [genreFilter, setGenreFilter] = useState<GenreFilter>(initial.genreFilter);
+  const [browseAll, setBrowseAll] = useState(initial.browseAll);
 
   const sourceById = useMemo(
     () => new Map(SOURCES.map((s) => [s.id, s])),
     []
   );
 
+  // 监听浏览器前进/后退
+  useEffect(() => {
+    const onPopState = () => {
+      const s = readUrlState();
+      setQuery(s.query);
+      setVerdictFilter(s.verdictFilter);
+      setGenreFilter(s.genreFilter);
+      setBrowseAll(s.browseAll);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const normalizedQuery = normalizeQuery(query);
   const hasActiveFilter = verdictFilter !== 'all' || genreFilter !== 'all';
-  const showResults = Boolean(normalizedQuery) || hasActiveFilter;
+  const showResults = Boolean(normalizedQuery) || hasActiveFilter || browseAll;
 
   const results = useMemo(() => {
     if (!showResults) return [];
@@ -93,24 +164,74 @@ export function App() {
     });
   }, [showResults, verdictFilter, genreFilter, normalizedQuery]);
 
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleQueryChange = (next: string) => {
+    setQuery(next);
+    setBrowseAll(false);
+    writeUrlState(
+      { query: next, verdictFilter, genreFilter, browseAll: false },
+      true
+    );
+  };
+
+  const handleVerdictChange = (next: VerdictFilter) => {
+    setVerdictFilter(next);
+    writeUrlState({ query, verdictFilter: next, genreFilter, browseAll });
+  };
+
+  const handleGenreChange = (next: GenreFilter) => {
+    setGenreFilter(next);
+    writeUrlState({ query, verdictFilter, genreFilter: next, browseAll });
+  };
+
   const handleSelectBookTitle = (title: string) => {
     setVerdictFilter('all');
     setGenreFilter('all');
+    setBrowseAll(false);
     setQuery(title);
+    writeUrlState({
+      query: title,
+      verdictFilter: 'all',
+      genreFilter: 'all',
+      browseAll: false,
+    });
+    scrollToTop();
   };
 
   const handleSelectSourceById = (sourceId: string) => {
     const target = sourceById.get(sourceId);
     if (!target) return;
+    handleSelectBookTitle(target.title);
+  };
+
+  const handleBrowseAll = () => {
     setVerdictFilter('all');
     setGenreFilter('all');
-    setQuery(target.title);
+    setQuery('');
+    setBrowseAll(true);
+    writeUrlState({
+      query: '',
+      verdictFilter: 'all',
+      genreFilter: 'all',
+      browseAll: true,
+    });
+    scrollToTop();
   };
 
   const resetAll = () => {
     setQuery('');
     setVerdictFilter('all');
     setGenreFilter('all');
+    setBrowseAll(false);
+    writeUrlState({
+      query: '',
+      verdictFilter: 'all',
+      genreFilter: 'all',
+      browseAll: false,
+    });
   };
 
   return (
@@ -143,7 +264,7 @@ export function App() {
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="输入文献名、别名、作者或体例（如：通鉴纪事本末、袁枢、类书）"
               aria-label="查询历史文献"
               className="w-full rounded-xl border border-[#d9d0c1] bg-[#fffdf9] py-3.5 pl-12 pr-11 text-[15px] text-[#1f1d1a] placeholder:text-[#9c9387] shadow-[0_2px_10px_rgba(31,29,26,0.03)] outline-none transition focus:border-[#9a5b13] focus:ring-2 focus:ring-[#9a5b13]/15"
@@ -151,7 +272,7 @@ export function App() {
             {query && (
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={() => handleQueryChange('')}
                 aria-label="清空搜索"
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#8c8478] hover:bg-[#f2ece1] hover:text-[#1f1d1a] cursor-pointer"
               >
@@ -188,7 +309,7 @@ export function App() {
                   <button
                     key={opt.value}
                     type="button"
-                    onClick={() => setVerdictFilter(opt.value)}
+                    onClick={() => handleVerdictChange(opt.value)}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition cursor-pointer ${
                       active
                         ? 'border-[#1f1d1a] bg-[#1f1d1a] text-[#fffdf9]'
@@ -211,7 +332,7 @@ export function App() {
             <div className="flex items-center gap-2">
               <select
                 value={genreFilter}
-                onChange={(e) => setGenreFilter(e.target.value as GenreFilter)}
+                onChange={(e) => handleGenreChange(e.target.value as GenreFilter)}
                 aria-label="按体例筛选"
                 className="rounded-lg border border-[#dfd7c9] bg-[#faf8f5] px-2.5 py-1 text-xs text-[#1f1d1a] outline-none transition focus:border-[#9a5b13] cursor-pointer"
               >
@@ -222,7 +343,7 @@ export function App() {
                 ))}
               </select>
 
-              {(hasActiveFilter || query) && (
+              {showResults && (
                 <button
                   type="button"
                   onClick={resetAll}
@@ -240,7 +361,11 @@ export function App() {
         {/* 书架或筛选/搜索结果 */}
         <section className="mt-8">
           {!showResults ? (
-            <Bookshelf sources={SOURCES} onSelectBook={handleSelectBookTitle} />
+            <Bookshelf
+              sources={SOURCES}
+              onSelectBook={handleSelectBookTitle}
+              onBrowseAll={handleBrowseAll}
+            />
           ) : results.length > 0 ? (
             <div className="space-y-4">
               <div className="text-xs text-[#766f65]">

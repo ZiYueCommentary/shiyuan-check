@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookPlus, Check, Copy, Github, X } from 'lucide-react';
 import skillContent from '../../SKILL.md?raw';
 
@@ -7,6 +7,17 @@ const GITHUB_REPO_URL = 'https://github.com/ZiYueCommentary/shiyuan-check';
 export function FloatingActions() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   const handleCopy = async () => {
     try {

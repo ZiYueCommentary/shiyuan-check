@@ -4,8 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const sourcesPath = resolve(__dirname, '../src/data/sources.json');
+const bookshelfPath = resolve(__dirname, '../src/components/Bookshelf.tsx');
 
 const sources = JSON.parse(readFileSync(sourcesPath, 'utf-8'));
+const bookshelfSource = readFileSync(bookshelfPath, 'utf-8');
 
 const VALID_VERDICTS = new Set(['direct', 'trace', 'avoid']);
 const VALID_GENRE_CATEGORIES = new Set([
@@ -81,6 +83,17 @@ for (const item of sources) {
       errors.push(
         `违反双向相互引用约束: [${item.id}](《${item.title}》) 引用了 [${target.id}](《${target.title}》)，但 [${target.id}] 未反向引用 [${item.id}]`
       );
+    }
+  }
+}
+
+// 校验 Bookshelf.tsx 中引用的 bookIds 是否均存在于 sources.json
+const bookIdsBlocks = [...bookshelfSource.matchAll(/bookIds:\s*\[([^\]]*)\]/g)];
+for (const block of bookIdsBlocks) {
+  const ids = [...block[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  for (const id of ids) {
+    if (!byId.has(id)) {
+      errors.push(`Bookshelf.tsx 引用了不存在的 bookId: "${id}"`);
     }
   }
 }

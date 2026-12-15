@@ -3,6 +3,7 @@ import type { CitationVerdict, HistoricalSource } from '../types/source';
 interface BookshelfProps {
   sources: HistoricalSource[];
   onSelectBook: (title: string) => void;
+  onBrowseAll: () => void;
 }
 
 interface ShelfSection {
@@ -78,14 +79,20 @@ const SHELF_SECTIONS: ShelfSection[] = [
   },
 ];
 
-export function Bookshelf({ sources, onSelectBook }: BookshelfProps) {
+export function Bookshelf({ sources, onSelectBook, onBrowseAll }: BookshelfProps) {
   const sourceMap = new Map(sources.map((s) => [s.id, s]));
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between text-xs text-[#766f65]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#766f65]">
         <span>典籍书架 · 点击任意书卷查看详细判定与溯源</span>
-        <span>共收录 {sources.length} 部文献</span>
+        <button
+          type="button"
+          onClick={onBrowseAll}
+          className="font-medium text-[#9a5b13] underline-offset-4 hover:underline cursor-pointer"
+        >
+          浏览全部 {sources.length} 部典籍 →
+        </button>
       </div>
 
       {SHELF_SECTIONS.map((shelf) => {
