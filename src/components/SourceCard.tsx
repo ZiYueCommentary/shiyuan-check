@@ -1,22 +1,25 @@
 import { ArrowUpRight, BookOpen } from 'lucide-react';
-import type { HistoricalSource } from '../types/source';
+import type { CrossRefRelation, HistoricalSource } from '../types/source';
 import { VerdictBadge } from './VerdictBadge';
 
 interface SourceCardProps {
   source: HistoricalSource;
-  onSelectTitle: (title: string) => void;
-  availableTitles: Set<string>;
+  onSelectSourceById: (sourceId: string) => void;
 }
 
-function extractLookupTitle(text: string): string {
-  return text
-    .replace(/（[^）]*）/g, '')
-    .replace(/[《》]/g, '')
-    .split('·')[0]
-    .trim();
-}
+const RELATION_LABEL: Record<CrossRefRelation, string> = {
+  trace: '溯源',
+  parallel: '互参',
+  derived: '衍生',
+};
 
-export function SourceCard({ source, onSelectTitle, availableTitles }: SourceCardProps) {
+const RELATION_CLASS: Record<CrossRefRelation, string> = {
+  trace: 'text-[#9a5b13] bg-[#fdf5ea] border-[#e8cfa8]',
+  parallel: 'text-[#235d47] bg-[#eef6f2] border-[#b8d9cb]',
+  derived: 'text-[#6c655c] bg-[#f3efe7] border-[#dfd7c9]',
+};
+
+export function SourceCard({ source, onSelectSourceById }: SourceCardProps) {
   return (
     <article className="rounded-xl border border-[#e6dfd3] bg-[#fffdf9] p-5 sm:p-6 shadow-[0_2px_12px_rgba(31,29,26,0.03)] transition-colors hover:border-[#d4cab8]">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -47,37 +50,46 @@ export function SourceCard({ source, onSelectTitle, availableTitles }: SourceCar
         {source.summary}
       </p>
 
-      {source.recommendedSources.length > 0 && (
-        <div className="mt-4 rounded-lg border border-[#ede6da] bg-[#faf7f1] px-4 py-3">
-          <div className="text-xs font-medium text-[#766f65]">推荐溯源书目</div>
+      <div className="mt-4 rounded-lg border border-[#ede6da] bg-[#faf7f1] px-4 py-3">
+        <div className="text-xs font-medium text-[#766f65]">交叉引用</div>
+        {source.crossRefs.length === 0 ? (
+          <p className="mt-1.5 text-xs text-[#8c8478]">暂无</p>
+        ) : (
           <div className="mt-2 flex flex-wrap gap-2">
-            {source.recommendedSources.map((item) => {
-              const cleanTitle = extractLookupTitle(item);
-              const isClickable = availableTitles.has(cleanTitle);
-
-              return isClickable ? (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => onSelectTitle(cleanTitle)}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#dcd3c4] bg-[#fffdf9] px-2.5 py-1 text-xs font-medium text-[#1f1d1a] transition hover:border-[#9a5b13] hover:text-[#9a5b13] cursor-pointer"
-                  title={`点击查询《${cleanTitle}》`}
+            {source.crossRefs.map((ref) => {
+              const relTag = (
+                <span
+                  className={`rounded border px-1 py-0.2 text-[10px] leading-tight ${RELATION_CLASS[ref.relation]}`}
                 >
-                  <span>{item}</span>
+                  {RELATION_LABEL[ref.relation]}
+                </span>
+              );
+
+              return ref.sourceId ? (
+                <button
+                  key={`${ref.sourceId}-${ref.label}`}
+                  type="button"
+                  onClick={() => onSelectSourceById(ref.sourceId!)}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#dcd3c4] bg-[#fffdf9] px-2.5 py-1 text-xs font-medium text-[#1f1d1a] transition hover:border-[#9a5b13] hover:text-[#9a5b13] cursor-pointer"
+                  title={`点击跳转至${ref.label}`}
+                >
+                  {relTag}
+                  <span>{ref.label}</span>
                   <ArrowUpRight className="h-3 w-3 opacity-65" />
                 </button>
               ) : (
                 <span
-                  key={item}
-                  className="inline-flex items-center rounded-md border border-[#e6dfd3] bg-[#fffdf9] px-2.5 py-1 text-xs text-[#5c564e]"
+                  key={ref.label}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#e6dfd3] bg-[#fffdf9] px-2.5 py-1 text-xs text-[#5c564e]"
                 >
-                  {item}
+                  {relTag}
+                  <span>{ref.label}</span>
                 </span>
               );
             })}
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       <div className="mt-4 border-t border-[#efe9df] pt-3 text-xs sm:text-[13px] leading-relaxed text-[#5c564e]">
         <span className="font-medium text-[#3f3b35]">引用提示：</span>

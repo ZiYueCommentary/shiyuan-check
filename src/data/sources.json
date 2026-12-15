@@ -6,9 +6,12 @@
     "dynasty": "南宋",
     "author": "袁枢",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "开创“纪事本末体”之先河，但全书内容系将《资治通鉴》的编年记事按历史事件重新剪裁编排而成，并无新增原始史料。",
-    "recommendedSources": ["《资治通鉴》", "《史记》", "《汉书》", "《后汉书》", "《三国志》", "《旧唐书》", "《新唐书》"],
+    "crossRefs": [
+      { "sourceId": "zizhi-tongjian", "label": "《资治通鉴》", "relation": "trace" }
+    ],
     "citationNote": "考证具体史实时不得直接作为史料引用，应回溯至《资治通鉴》及相应断代正史；仅在研究南宋史学体例流变时可作为研究对象引用。"
   },
   {
@@ -18,9 +21,14 @@
     "dynasty": "明",
     "author": "陈邦瞻",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "据元修《宋史》及《续资治通鉴》等书按专题重新编次，属典型的二手编纂史书，编排间有删节与主观取舍。",
-    "recommendedSources": ["《宋史》", "《续资治通鉴长编》", "《宋会要辑稿》"],
+    "crossRefs": [
+      { "sourceId": "songshi", "label": "《宋史》", "relation": "trace" },
+      { "sourceId": "xuzizhi-tongjian-changbian", "label": "《续资治通鉴长编》", "relation": "trace" },
+      { "sourceId": "song-huiyao-jigao", "label": "《宋会要辑稿》", "relation": "trace" }
+    ],
     "citationNote": "不可直接作为宋史史料参考文献，应追溯《宋史》《长编》或宋人笔记、文集。"
   },
   {
@@ -30,9 +38,14 @@
     "dynasty": "明",
     "author": "陈邦瞻",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "以明修《元史》为蓝本按事类重新整编，属于二次整理文献，未增补元代原始档案。",
-    "recommendedSources": ["《元史》", "《元典章》", "《元朝秘史》"],
+    "crossRefs": [
+      { "sourceId": "yuanshi", "label": "《元史》", "relation": "trace" },
+      { "label": "《元典章》", "relation": "trace" },
+      { "label": "《元朝秘史》", "relation": "trace" }
+    ],
     "citationNote": "须回溯至《元史》本纪、列传或《元典章》等原始政书，不宜直接征引。"
   },
   {
@@ -42,9 +55,14 @@
     "dynasty": "清",
     "author": "谷应泰",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "成书早于官修《明史》，虽参考了明代实录、野史与奏疏，但经过大幅文辞润色与二次改写，史源混杂且常有文学化加工。",
-    "recommendedSources": ["《明实录》", "《明史》", "《国榷》"],
+    "crossRefs": [
+      { "sourceId": "ming-shilu", "label": "《明实录》", "relation": "trace" },
+      { "sourceId": "mingshi", "label": "《明史》", "relation": "parallel" },
+      { "label": "《国榷》", "relation": "parallel" }
+    ],
     "citationNote": "不能直接当作信史引用，涉及具体事件需核对《明实录》与官修《明史》。"
   },
   {
@@ -54,9 +72,13 @@
     "dynasty": "清",
     "author": "高士奇",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "将《左传》按国别与事件拆解重编，便于初学阅读脉络，但文本完全源自《左传》。",
-    "recommendedSources": ["《左传》", "《春秋》"],
+    "crossRefs": [
+      { "sourceId": "zuozhuan", "label": "《左传》", "relation": "trace" },
+      { "sourceId": "chunqiu", "label": "《春秋》", "relation": "trace" }
+    ],
     "citationNote": "学术引用应直接注明《左传》公元某年，不应引用高士奇重编本。"
   },
   {
@@ -66,9 +88,14 @@
     "dynasty": "清",
     "author": "李有棠",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "以《辽史》为干，参采《资治通鉴》《契丹国志》等汇编而成，属后人二手整编。",
-    "recommendedSources": ["《辽史》", "《契丹国志》", "《续资治通鉴长编》"],
+    "crossRefs": [
+      { "sourceId": "xuzizhi-tongjian-changbian", "label": "《续资治通鉴长编》", "relation": "trace" },
+      { "label": "《辽史》", "relation": "trace" },
+      { "label": "《契丹国志》", "relation": "trace" }
+    ],
     "citationNote": "应追查其所引用的《辽史》或宋代文献原文，勿以本书替代原始史料。"
   },
   {
@@ -78,9 +105,14 @@
     "dynasty": "清",
     "author": "李有棠",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "据《金史》及《大金国志》等书按事件分篇纂辑，属于二手整理性质。",
-    "recommendedSources": ["《金史》", "《大金国志》", "《三朝北盟会编》"],
+    "crossRefs": [
+      { "label": "《金史》", "relation": "trace" },
+      { "label": "《大金国志》", "relation": "trace" },
+      { "label": "《三朝北盟会编》", "relation": "trace" }
+    ],
     "citationNote": "考证金代史实应直接征引《金史》或同时期宋金文献，避免转引本书。"
   },
   {
@@ -90,9 +122,14 @@
     "dynasty": "清",
     "author": "张鉴",
     "genre": "纪事本末体",
+    "genreCategory": "benmo",
     "verdict": "trace",
     "summary": "辑录《宋史》《辽史》《金史》及宋人笔记中有关西夏之记载重编而成。",
-    "recommendedSources": ["《宋史·夏国传》", "《续资治通鉴长编》", "《西夏书事》"],
+    "crossRefs": [
+      { "sourceId": "songshi", "label": "《宋史·夏国传》", "relation": "trace" },
+      { "sourceId": "xuzizhi-tongjian-changbian", "label": "《续资治通鉴长编》", "relation": "trace" },
+      { "label": "《西夏书事》", "relation": "parallel" }
+    ],
     "citationNote": "可作线索索引，正式行文须核查并引用其所据之宋辽金正史与长编。"
   },
   {
@@ -102,9 +139,19 @@
     "dynasty": "西汉",
     "author": "司马迁",
     "genre": "纪传体通史（正史之首）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "“二十四史”之首，先秦至汉武帝时期最核心的基本史料，汉武帝朝部分亦属当代实录，具有极高的史料权威性。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "hanshu", "label": "《汉书》", "relation": "parallel" },
+      { "sourceId": "zizhi-tongjian", "label": "《资治通鉴》", "relation": "derived" },
+      { "sourceId": "tongdian", "label": "《通典》", "relation": "derived" },
+      { "sourceId": "taiping-yulan", "label": "《太平御览》", "relation": "derived" },
+      { "sourceId": "cefu-yuangui", "label": "《册府元龟》", "relation": "derived" },
+      { "sourceId": "gujin-tushu-jicheng", "label": "《古今图书集成》", "relation": "derived" },
+      { "sourceId": "jinben-zhushu-jinian", "label": "《今本竹书纪年》", "relation": "derived" },
+      { "sourceId": "dongzhou-lieguozhi", "label": "《东周列国志》", "relation": "derived" }
+    ],
     "citationNote": "可直接作为核心参考文献引用。研究先秦史事时，建议结合出土文献（如甲骨文、金文、简帛）互证。"
   },
   {
@@ -114,9 +161,18 @@
     "dynasty": "东汉",
     "author": "班固",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "中国第一部纪传体断代史，完整记录西汉一代史实与典章制度，十志尤为精审，是西汉史最权威的基本文献。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "shiji", "label": "《史记》", "relation": "parallel" },
+      { "sourceId": "zizhi-tongjian", "label": "《资治通鉴》", "relation": "derived" },
+      { "sourceId": "tongdian", "label": "《通典》", "relation": "derived" },
+      { "sourceId": "taiping-yulan", "label": "《太平御览》", "relation": "derived" },
+      { "sourceId": "cefu-yuangui", "label": "《册府元龟》", "relation": "derived" },
+      { "sourceId": "yiwen-leiju", "label": "《艺文类聚》", "relation": "derived" },
+      { "sourceId": "gujin-tushu-jicheng", "label": "《古今图书集成》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用；西汉前中期与《史记》重合处，学术规范常需对校两书异同。"
   },
   {
@@ -126,9 +182,15 @@
     "dynasty": "南朝宋",
     "author": "范晔",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "综括东汉诸家史书而成，现存《东观汉记》残缺后，本书为研究东汉历史最权威的正史基石。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "sanguozhi", "label": "《三国志》", "relation": "parallel" },
+      { "sourceId": "taiping-yulan", "label": "《太平御览》", "relation": "derived" },
+      { "sourceId": "yiwen-leiju", "label": "《艺文类聚》", "relation": "derived" },
+      { "sourceId": "sanguo-yanyi", "label": "《三国演义》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用；志书部分（司马彪《续汉书》八志）与李贤注亦具极高史料价值。"
   },
   {
@@ -138,9 +200,17 @@
     "dynasty": "西晋",
     "author": "陈寿",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "作者去三国未远，叙事简练严谨，是研究魏蜀吴三国历史最根本的正史依据。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "houhanshu", "label": "《后汉书》", "relation": "parallel" },
+      { "sourceId": "zizhi-tongjian", "label": "《资治通鉴》", "relation": "derived" },
+      { "sourceId": "taiping-yulan", "label": "《太平御览》", "relation": "derived" },
+      { "sourceId": "yiwen-leiju", "label": "《艺文类聚》", "relation": "derived" },
+      { "sourceId": "shishuo-xinyu", "label": "《世说新语》", "relation": "parallel" },
+      { "sourceId": "sanguo-yanyi", "label": "《三国演义》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用。引用南朝宋裴松之注时，建议标明裴注所引原书（如《魏略》《江表传》等）。"
   },
   {
@@ -150,9 +220,14 @@
     "dynasty": "唐",
     "author": "房玄龄等",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "唐初官修“前四史”之外的唯一一部两晋全史，虽杂采南北朝志怪笔记，但仍是研究两晋十六国不可或缺的基本正史。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "shishuo-xinyu", "label": "《世说新语》", "relation": "parallel" },
+      { "sourceId": "taiping-yulan", "label": "《太平御览》", "relation": "derived" },
+      { "sourceId": "yiwen-leiju", "label": "《艺文类聚》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用，但涉及神异故事或南北朝门阀记载时，宜与《世说新语》、出土墓志及《资治通鉴》互校。"
   },
   {
@@ -162,9 +237,17 @@
     "dynasty": "后晋",
     "author": "刘昫等",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "保留了大量唐代实录、国史原貌，虽体例稍嫌繁芜，但较少主观删改，史料原始性往往胜过《新唐书》。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "xintangshu", "label": "《新唐书》", "relation": "parallel" },
+      { "sourceId": "tang-huiyao", "label": "《唐会要》", "relation": "parallel" },
+      { "sourceId": "zizhi-tongjian", "label": "《资治通鉴》", "relation": "derived" },
+      { "sourceId": "tongdian", "label": "《通典》", "relation": "derived" },
+      { "sourceId": "cefu-yuangui", "label": "《册府元龟》", "relation": "derived" },
+      { "sourceId": "gujin-tushu-jicheng", "label": "《古今图书集成》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用，唐史研究通常建议将《旧唐书》与《新唐书》对读互参。"
   },
   {
@@ -174,9 +257,14 @@
     "dynasty": "北宋",
     "author": "欧阳修、宋祁",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "增补了唐代后期史料及《兵志》《选举志》《宰相世系表》等重要表志，体系完整。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "jiutangshu", "label": "《旧唐书》", "relation": "parallel" },
+      { "sourceId": "tang-huiyao", "label": "《唐会要》", "relation": "parallel" },
+      { "sourceId": "cefu-yuangui", "label": "《册府元龟》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用；因宋祁好改古文辞，考证文字原貌时宜与《旧唐书》《唐会要》核对。"
   },
   {
@@ -186,9 +274,14 @@
     "dynasty": "北宋",
     "author": "薛居正等",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "成书距五代最近，多据五代各朝实录编纂，清代自《永乐大典》辑出，史料价值极高。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "xinwudaishi", "label": "《新五代史》", "relation": "parallel" },
+      { "sourceId": "cefu-yuangui", "label": "《册府元龟》", "relation": "derived" },
+      { "sourceId": "yongle-dadian", "label": "《永乐大典》", "relation": "parallel" }
+    ],
     "citationNote": "可直接引用；使用陈垣或中华书局点校本时，可留意其辑佚出处。"
   },
   {
@@ -198,9 +291,12 @@
     "dynasty": "北宋",
     "author": "欧阳修",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "私修而列入正史，寓春秋笔法与史论，文献删削较多，但仍是五代十国基本正史之一。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "jiuwudaishi", "label": "《旧五代史》", "relation": "parallel" }
+    ],
     "citationNote": "可直接引用，但因偏重义理褒贬，考证具体史实建议优先参核《旧五代史》与《资治通鉴》。"
   },
   {
@@ -210,9 +306,19 @@
     "dynasty": "元",
     "author": "脱脱等",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "二十四史中篇幅最巨，保留了大量宋代国史与实录资料，是宋史研究最基础的传世文献。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "xuzizhi-tongjian-changbian", "label": "《续资治通鉴长编》", "relation": "parallel" },
+      { "sourceId": "song-huiyao-jigao", "label": "《宋会要辑稿》", "relation": "parallel" },
+      { "sourceId": "songshi-jishi-benmo", "label": "《宋史纪事本末》", "relation": "derived" },
+      { "sourceId": "xixia-jishi-benmo", "label": "《西夏纪事本末》", "relation": "derived" },
+      { "sourceId": "wenxian-tongkao", "label": "《文献通考》", "relation": "derived" },
+      { "sourceId": "yongle-dadian", "label": "《永乐大典》", "relation": "derived" },
+      { "sourceId": "gujin-tushu-jicheng", "label": "《古今图书集成》", "relation": "derived" },
+      { "sourceId": "shuoyue-quanzhuan", "label": "《说岳全传》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用；北宋史事常须与《续资治通鉴长编》《宋会要辑稿》互校，南宋须参《建炎以来系年要录》。"
   },
   {
@@ -222,9 +328,13 @@
     "dynasty": "明",
     "author": "宋濂等",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "明初仓促修成，虽有重出疏漏，但直接依据《元十三朝实录》与《经世大典》编纂，保留了极多原始史料。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "yuanshi-jishi-benmo", "label": "《元史纪事本末》", "relation": "derived" },
+      { "sourceId": "yongle-dadian", "label": "《永乐大典》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用；涉及制度与蒙元早期史事，宜与《元典章》《元朝秘史》参校。"
   },
   {
@@ -234,9 +344,15 @@
     "dynasty": "清",
     "author": "张廷玉等",
     "genre": "纪传体断代史（正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "历时近百年官修而成，体例严整、考订精审，是研究明代历史最权威的传世正史。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "ming-shilu", "label": "《明实录》", "relation": "trace" },
+      { "sourceId": "mingshi-jishi-benmo", "label": "《明史纪事本末》", "relation": "parallel" },
+      { "sourceId": "daming-huidian", "label": "《大明会典》", "relation": "parallel" },
+      { "sourceId": "gujin-tushu-jicheng", "label": "《古今图书集成》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用；因清修时对建州女真及明末史事有所忌讳，涉清初明末关系须核对《明实录》。"
   },
   {
@@ -246,9 +362,13 @@
     "dynasty": "民国",
     "author": "赵尔巽等",
     "genre": "纪传体断代史（准正史）",
+    "genreCategory": "zhengshi",
     "verdict": "direct",
     "summary": "清史馆仓促成书的未定稿，错讹与立传偏颇之处不少，但体例完整，仍是清代宏观叙事与检索的重要基本史料。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "qing-shilu", "label": "《清实录》", "relation": "trace" },
+      { "sourceId": "yuewei-caotang-biji", "label": "《阅微草堂笔记》", "relation": "parallel" }
+    ],
     "citationNote": "可作基本参考文献引用，但严谨研究中须与《清实录》及清代官书档案核对，避免孤证。"
   },
   {
@@ -258,9 +378,13 @@
     "dynasty": "春秋",
     "author": "鲁史官（相传孔子修订）",
     "genre": "编年体经史",
+    "genreCategory": "biannian",
     "verdict": "direct",
     "summary": "我国现存最早的编年体史书，保留了鲁隐公至鲁哀公二百四十二年间的原始纪年大事。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "zuozhuan", "label": "《左传》", "relation": "parallel" },
+      { "sourceId": "zuozhuan-jishi-benmo", "label": "《左传纪事本末》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用，通常需结合《左传》《公羊传》《谷梁传》三传疏解具体史事。"
   },
   {
@@ -270,9 +394,14 @@
     "dynasty": "战国初",
     "author": "相传左丘明",
     "genre": "编年体史书",
+    "genreCategory": "biannian",
     "verdict": "direct",
     "summary": "叙事详赡、史源早且可靠，是研究春秋时期政治、军事、外交与礼制最核心的一手级别文献。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "chunqiu", "label": "《春秋》", "relation": "parallel" },
+      { "sourceId": "zuozhuan-jishi-benmo", "label": "《左传纪事本末》", "relation": "derived" },
+      { "sourceId": "dongzhou-lieguozhi", "label": "《东周列国志》", "relation": "derived" }
+    ],
     "citationNote": "可直接作为权威文献引用，建议采用杨伯峻《春秋左传注》等精良校注本。"
   },
   {
@@ -282,9 +411,17 @@
     "dynasty": "北宋",
     "author": "司马光等",
     "genre": "编年体通史",
+    "genreCategory": "biannian",
     "verdict": "trace",
     "summary": "纵贯战国至五代的编年体巨著，主要综合剪裁历代正史与杂史编成。其史料除部分失传杂史外，多源自前代正史。",
-    "recommendedSources": ["《史记》", "《汉书》", "《三国志》", "《旧唐书》", "《资治通鉴考异》"],
+    "crossRefs": [
+      { "sourceId": "shiji", "label": "《史记》", "relation": "trace" },
+      { "sourceId": "hanshu", "label": "《汉书》", "relation": "trace" },
+      { "sourceId": "sanguozhi", "label": "《三国志》", "relation": "trace" },
+      { "sourceId": "jiutangshu", "label": "《旧唐书》", "relation": "trace" },
+      { "sourceId": "tongjian-jishi-benmo", "label": "《通鉴纪事本末》", "relation": "derived" },
+      { "sourceId": "sanguo-yanyi", "label": "《三国演义》", "relation": "derived" }
+    ],
     "citationNote": "若讨论司马光的史论、编纂取舍或《通鉴》独存史料，可直接引用；若考证一般断代史实，学术规范建议优先追溯相应正史。"
   },
   {
@@ -294,9 +431,15 @@
     "dynasty": "北宋—南宋",
     "author": "李焘",
     "genre": "编年体史料长编",
+    "genreCategory": "biannian",
     "verdict": "direct",
     "summary": "详尽辑录北宋九朝实录、日历、时政记及士大夫文集奏议，保留了大量现已亡佚的宋代官方原始档案。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "songshi", "label": "《宋史》", "relation": "parallel" },
+      { "sourceId": "songshi-jishi-benmo", "label": "《宋史纪事本末》", "relation": "derived" },
+      { "sourceId": "liaoshi-jishi-benmo", "label": "《辽史纪事本末》", "relation": "derived" },
+      { "sourceId": "xixia-jishi-benmo", "label": "《西夏纪事本末》", "relation": "derived" }
+    ],
     "citationNote": "北宋史研究最高级别的基本史料之一，可直接作为核心参考文献引用。"
   },
   {
@@ -306,9 +449,14 @@
     "dynasty": "明",
     "author": "明代历朝官修",
     "genre": "编年体官修实录",
+    "genreCategory": "biannian",
     "verdict": "direct",
     "summary": "明代每朝结束由史官据《起居注》、六科史书、奏章档册纂修的编年体官书，原始档案价值高于清修《明史》。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "mingshi", "label": "《明史》", "relation": "derived" },
+      { "sourceId": "mingshi-jishi-benmo", "label": "《明史纪事本末》", "relation": "derived" },
+      { "sourceId": "daming-huidian", "label": "《大明会典》", "relation": "parallel" }
+    ],
     "citationNote": "明史研究最核心的一手基本文献，可直接引用；注意《太祖实录》经永乐朝改篡等具体历史背景。"
   },
   {
@@ -318,9 +466,13 @@
     "dynasty": "清",
     "author": "清代历朝官修",
     "genre": "编年体官修实录",
+    "genreCategory": "biannian",
     "verdict": "direct",
     "summary": "清代官修编年体大宗史料，汇集谕旨、奏折摘要与日常政务记录，是清史研究最基础的官方文献。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "qingshigao", "label": "《清史稿》", "relation": "derived" },
+      { "sourceId": "yuewei-caotang-biji", "label": "《阅微草堂笔记》", "relation": "parallel" }
+    ],
     "citationNote": "可直接引用；涉及宫廷隐秘或敏感议题时，可进一步查阅一史馆《军机处录副奏折》等原始档案。"
   },
   {
@@ -330,9 +482,16 @@
     "dynasty": "唐",
     "author": "杜佑",
     "genre": "政书（典制体）",
+    "genreCategory": "zhengshu",
     "verdict": "trace",
     "summary": "首创典制体通史，上溯黄帝下迄唐玄宗。部分唐代制度与失传文献仅见于此书，但前代制度多转引自正史诸志。",
-    "recommendedSources": ["《史记》", "《汉书》", "《旧唐书》", "《唐六典》"],
+    "crossRefs": [
+      { "sourceId": "shiji", "label": "《史记》", "relation": "trace" },
+      { "sourceId": "hanshu", "label": "《汉书》", "relation": "trace" },
+      { "sourceId": "jiutangshu", "label": "《旧唐书》", "relation": "trace" },
+      { "sourceId": "tang-liudian", "label": "《唐六典》", "relation": "trace" },
+      { "sourceId": "wenxian-tongkao", "label": "《文献通考》", "relation": "derived" }
+    ],
     "citationNote": "引用唐代特有典章或已佚文献时可直引；若系转引《汉书》《晋书》等现存正史者，宜回溯原正史。"
   },
   {
@@ -342,9 +501,14 @@
     "dynasty": "元",
     "author": "马端临",
     "genre": "政书（典制体）",
+    "genreCategory": "zhengshu",
     "verdict": "trace",
     "summary": "承继《通典》并增补南宋典章，唐以前内容几乎全袭《通典》及正史，宋代部分则采自宋代会要、实录与奏议。",
-    "recommendedSources": ["《宋会要辑稿》", "《宋史》", "《通典》"],
+    "crossRefs": [
+      { "sourceId": "tongdian", "label": "《通典》", "relation": "trace" },
+      { "sourceId": "song-huiyao-jigao", "label": "《宋会要辑稿》", "relation": "trace" },
+      { "sourceId": "songshi", "label": "《宋史》", "relation": "trace" }
+    ],
     "citationNote": "凡前代制度皆应回溯正史；即便是宋代制度，能查得《宋会要辑稿》《长编》原文者亦应优先引原书。"
   },
   {
@@ -354,9 +518,14 @@
     "dynasty": "北宋",
     "author": "王溥",
     "genre": "政书（会要体）",
+    "genreCategory": "zhengshu",
     "verdict": "direct",
     "summary": "依据唐代苏冕《会要》、崔铉《续会要》及唐代实录编成，保存了大量唐代诏敕、奏疏与制度原件。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "jiutangshu", "label": "《旧唐书》", "relation": "parallel" },
+      { "sourceId": "xintangshu", "label": "《新唐书》", "relation": "parallel" },
+      { "sourceId": "tang-liudian", "label": "《唐六典》", "relation": "parallel" }
+    ],
     "citationNote": "唐代典章制度研究的核心一手级别史料，可直接引用。"
   },
   {
@@ -366,9 +535,15 @@
     "dynasty": "清（辑自宋代官修）",
     "author": "徐松辑",
     "genre": "政书（会要辑本）",
+    "genreCategory": "zhengshu",
     "verdict": "direct",
     "summary": "清代徐松从《永乐大典》中辑出的宋代官修会要原件汇编，直接保留两宋政府原始公文、法规与统计数据。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "songshi", "label": "《宋史》", "relation": "parallel" },
+      { "sourceId": "yongle-dadian", "label": "《永乐大典》", "relation": "parallel" },
+      { "sourceId": "songshi-jishi-benmo", "label": "《宋史纪事本末》", "relation": "derived" },
+      { "sourceId": "wenxian-tongkao", "label": "《文献通考》", "relation": "derived" }
+    ],
     "citationNote": "宋代制度史与社会经济史最重要的一手文献，可直接引用。"
   },
   {
@@ -378,9 +553,13 @@
     "dynasty": "明",
     "author": "李东阳、申时行等官修",
     "genre": "政书（会典）",
+    "genreCategory": "zhengshu",
     "verdict": "direct",
     "summary": "明代官修行政法典汇编，详载明代中央与地方官制、赋役、礼仪、刑律沿革。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "ming-shilu", "label": "《明实录》", "relation": "parallel" },
+      { "sourceId": "mingshi", "label": "《明史》", "relation": "parallel" }
+    ],
     "citationNote": "研究明代典章制度的核心官方文献，可直接引用（需注明弘治/正德或万历重修本）。"
   },
   {
@@ -390,9 +569,13 @@
     "dynasty": "唐",
     "author": "李林甫等奉敕注",
     "genre": "政书（官制法典）",
+    "genreCategory": "zhengshu",
     "verdict": "direct",
     "summary": "唐玄宗朝官修行政法典，系统规定唐代三省六部等百官职掌与品秩，属唐代官修原始文献。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "tang-huiyao", "label": "《唐会要》", "relation": "parallel" },
+      { "sourceId": "tongdian", "label": "《通典》", "relation": "derived" }
+    ],
     "citationNote": "可直接引用，注意其“令典理想”与唐代实际运行之间的差异。"
   },
   {
@@ -402,9 +585,16 @@
     "dynasty": "北宋",
     "author": "李昉等",
     "genre": "类书",
+    "genreCategory": "leishu",
     "verdict": "trace",
     "summary": "宋初官修大型类书，摘引前代古籍一千六百余种，但常有节略、拼合或文字讹误，属于典型的二手摘录汇编。",
-    "recommendedSources": ["《史记》", "《汉书》", "《后汉书》", "《三国志》", "《晋书》"],
+    "crossRefs": [
+      { "sourceId": "shiji", "label": "《史记》", "relation": "trace" },
+      { "sourceId": "hanshu", "label": "《汉书》", "relation": "trace" },
+      { "sourceId": "houhanshu", "label": "《后汉书》", "relation": "trace" },
+      { "sourceId": "sanguozhi", "label": "《三国志》", "relation": "trace" },
+      { "sourceId": "jinshu", "label": "《晋书》", "relation": "trace" }
+    ],
     "citationNote": "若所引原书尚存，严禁直接引用《太平御览》，必须回溯原书；仅当原书已亡佚时，方可注明“据《太平御览》引某书”。"
   },
   {
@@ -414,9 +604,16 @@
     "dynasty": "北宋",
     "author": "王钦若等",
     "genre": "类书",
+    "genreCategory": "leishu",
     "verdict": "trace",
     "summary": "专为帝王治道编纂的史学类书，大多直接抄录历代正史与实录，但常删去原书人名出处或略有改动。",
-    "recommendedSources": ["《史记》", "《汉书》", "《旧唐书》", "《新唐书》", "《旧五代史》"],
+    "crossRefs": [
+      { "sourceId": "shiji", "label": "《史记》", "relation": "trace" },
+      { "sourceId": "hanshu", "label": "《汉书》", "relation": "trace" },
+      { "sourceId": "jiutangshu", "label": "《旧唐书》", "relation": "trace" },
+      { "sourceId": "xintangshu", "label": "《新唐书》", "relation": "trace" },
+      { "sourceId": "jiuwudaishi", "label": "《旧五代史》", "relation": "trace" }
+    ],
     "citationNote": "现存正史已有记载者须直接引正史；惟唐五代部分失传实录、诏敕仅存此书者，可作为重要补史材料引用。"
   },
   {
@@ -426,9 +623,16 @@
     "dynasty": "唐",
     "author": "欧阳询等",
     "genre": "类书",
+    "genreCategory": "leishu",
     "verdict": "trace",
     "summary": "唐初官修类书，保留众多汉魏六朝诗文与典籍片段，但属二手节录，常有删削。",
-    "recommendedSources": ["《汉书》", "《后汉书》", "《三国志》", "《晋书》", "《文选》"],
+    "crossRefs": [
+      { "sourceId": "hanshu", "label": "《汉书》", "relation": "trace" },
+      { "sourceId": "houhanshu", "label": "《后汉书》", "relation": "trace" },
+      { "sourceId": "sanguozhi", "label": "《三国志》", "relation": "trace" },
+      { "sourceId": "jinshu", "label": "《晋书》", "relation": "trace" },
+      { "label": "《文选》", "relation": "trace" }
+    ],
     "citationNote": "若原书或《文选》等总集尚存，应直接引用原书；仅在辑佚亡佚文献时引用并注明出处。"
   },
   {
@@ -438,9 +642,15 @@
     "dynasty": "明",
     "author": "解缙等",
     "genre": "类书",
+    "genreCategory": "leishu",
     "verdict": "trace",
     "summary": "明初大型类书，以“整部、整篇抄录”为特点，保存了大批宋元以前已佚典籍与地方志。",
-    "recommendedSources": ["《宋会要辑稿》", "《旧五代史》", "《宋史》", "《元史》"],
+    "crossRefs": [
+      { "sourceId": "song-huiyao-jigao", "label": "《宋会要辑稿》", "relation": "parallel" },
+      { "sourceId": "jiuwudaishi", "label": "《旧五代史》", "relation": "parallel" },
+      { "sourceId": "songshi", "label": "《宋史》", "relation": "trace" },
+      { "sourceId": "yuanshi", "label": "《元史》", "relation": "trace" }
+    ],
     "citationNote": "引用时应尽量明确标注其中的原书名与《永乐大典》卷次；若原书传世，仍应优先引原书。"
   },
   {
@@ -450,9 +660,17 @@
     "dynasty": "清",
     "author": "陈梦雷、蒋廷锡等",
     "genre": "类书",
+    "genreCategory": "leishu",
     "verdict": "trace",
     "summary": "清代官修最大类书，汇辑历代经史子集资料，属高度二次整理的工具书，且间有刊刻校改。",
-    "recommendedSources": ["《史记》", "《汉书》", "《旧唐书》", "《宋史》", "《明史》", "《华阳国志》"],
+    "crossRefs": [
+      { "sourceId": "shiji", "label": "《史记》", "relation": "trace" },
+      { "sourceId": "hanshu", "label": "《汉书》", "relation": "trace" },
+      { "sourceId": "jiutangshu", "label": "《旧唐书》", "relation": "trace" },
+      { "sourceId": "songshi", "label": "《宋史》", "relation": "trace" },
+      { "sourceId": "mingshi", "label": "《明史》", "relation": "trace" },
+      { "sourceId": "huayang-guozhi", "label": "《华阳国志》", "relation": "trace" }
+    ],
     "citationNote": "仅适合作为检索线索，学术论文不可直接以《古今图书集成》替代原始典籍引用。"
   },
   {
@@ -462,9 +680,12 @@
     "dynasty": "东晋",
     "author": "常璩",
     "genre": "地方志",
+    "genreCategory": "biji",
     "verdict": "direct",
     "summary": "中国现存最早、最完整的一部地方志，详述巴蜀汉中地区自先秦至东晋的地理、民族与人物史实。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "gujin-tushu-jicheng", "label": "《古今图书集成》", "relation": "derived" }
+    ],
     "citationNote": "西南区域史及两晋南北朝史重要原始文献，可直接引用。"
   },
   {
@@ -474,9 +695,10 @@
     "dynasty": "北魏",
     "author": "郦道元",
     "genre": "历史地理名著",
+    "genreCategory": "biji",
     "verdict": "direct",
     "summary": "借注《水经》系统记述全国水道流域沿革、古迹碑刻与风土人情，保存大量六朝以前地理与碑刻一手资料。",
-    "recommendedSources": [],
+    "crossRefs": [],
     "citationNote": "历史地理学与中古史核心文献，可直接引用。"
   },
   {
@@ -486,9 +708,10 @@
     "dynasty": "南宋",
     "author": "孟元老",
     "genre": "风俗笔记",
+    "genreCategory": "biji",
     "verdict": "direct",
     "summary": "作者亲历北宋末年开封城市生活后追忆写成，是研究北宋都城坊市制度、商业与民俗极其珍贵的一手见证文献。",
-    "recommendedSources": [],
+    "crossRefs": [],
     "citationNote": "可直接引用，注意作者追忆成书可能存在的时间记忆偏差。"
   },
   {
@@ -498,9 +721,10 @@
     "dynasty": "北宋",
     "author": "沈括",
     "genre": "士大夫笔记",
+    "genreCategory": "biji",
     "verdict": "direct",
     "summary": "记录北宋科技、典章、军政与士大夫见闻，作者亲身参与王安石变法与边防事务，亲历部分史料价值极高。",
-    "recommendedSources": [],
+    "crossRefs": [],
     "citationNote": "可直接作为宋代社会、科技及政治史旁证或一手见闻材料引用。"
   },
   {
@@ -510,9 +734,14 @@
     "dynasty": "南朝宋",
     "author": "刘义庆",
     "genre": "志人小说集",
+    "genreCategory": "biji",
     "verdict": "trace",
     "summary": "汇集汉末至东晋士族言谈轶事，虽反映当时士风文化极佳，但夹杂传闻夸饰与文学加工。",
-    "recommendedSources": ["《三国志》", "《晋书》", "刘孝标注引书"],
+    "crossRefs": [
+      { "sourceId": "sanguozhi", "label": "《三国志》", "relation": "parallel" },
+      { "sourceId": "jinshu", "label": "《晋书》", "relation": "parallel" },
+      { "label": "刘孝标注引书", "relation": "trace" }
+    ],
     "citationNote": "研究魏晋思想文化、清谈风尚可直接引用；若考证具体历史事件真伪或人物年代，须与正史互证。"
   },
   {
@@ -522,9 +751,13 @@
     "dynasty": "清",
     "author": "纪昀",
     "genre": "志怪笔记小说",
+    "genreCategory": "biji",
     "verdict": "avoid",
     "summary": "以鬼狐因果、奇闻异事为主的文学性笔记小说，寓教化与讽喻之意，非严谨史实记录。",
-    "recommendedSources": ["《清实录》", "《清史稿》", "清代正史与档案"],
+    "crossRefs": [
+      { "sourceId": "qing-shilu", "label": "《清实录》", "relation": "parallel" },
+      { "sourceId": "qingshigao", "label": "《清史稿》", "relation": "parallel" }
+    ],
     "citationNote": "不可作为具体历史事件信史引用；仅在研究清代士人观念史、小说史或民俗信仰时可用作思想文化材料。"
   },
   {
@@ -534,9 +767,13 @@
     "dynasty": "明（托名战国）",
     "author": "明人辑伪（托名魏史官）",
     "genre": "伪书/存疑",
+    "genreCategory": "weiyanyi",
     "verdict": "avoid",
     "summary": "清代以来学界普遍考定系明人抄撮《史记》《宋书》等前人引文拼凑伪造，并擅改纪年体系。",
-    "recommendedSources": ["《古本竹书纪年》（清·朱右曾等辑本 / 王国维辑校本）", "《史记》"],
+    "crossRefs": [
+      { "sourceId": "guben-zhushu-jinian", "label": "《古本竹书纪年》", "relation": "trace" },
+      { "sourceId": "shiji", "label": "《史记》", "relation": "trace" }
+    ],
     "citationNote": "不可作为先秦史信史直接引用，凡涉《竹书纪年》史料必须使用“古本”辑本。"
   },
   {
@@ -546,9 +783,12 @@
     "dynasty": "战国（清人辑本）",
     "author": "战国魏国史官（朱右曾、王国维等辑校）",
     "genre": "编年体原始史料（辑本）",
+    "genreCategory": "biannian",
     "verdict": "direct",
     "summary": "西晋汲冢出土的战国魏国官方编年史原书残存引文，未经汉儒润色，保留了许多不同于《史记》的先秦史实。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "jinben-zhushu-jinian", "label": "《今本竹书纪年》（明人伪作）", "relation": "derived" }
+    ],
     "citationNote": "可直接作为先秦史重要一手文献引用，规范引文须标明所用辑校本（如方诗铭、王修龄《古本竹书纪年辑证》）。"
   },
   {
@@ -558,9 +798,13 @@
     "dynasty": "东晋",
     "author": "东晋人伪托（梅赜献）",
     "genre": "伪书/存疑",
+    "genreCategory": "weiyanyi",
     "verdict": "avoid",
     "summary": "多出《今文尚书》的二十五篇，经清代阎若璩《尚书古文疏证》等考证系东晋人缀辑前代典籍伪作，非夏商周原始文献。",
-    "recommendedSources": ["《尚书》（今文二十八篇）", "清华简等出土文献"],
+    "crossRefs": [
+      { "sourceId": "shangshu", "label": "《尚书》（今文二十八篇）", "relation": "trace" },
+      { "label": "清华简等出土文献", "relation": "parallel" }
+    ],
     "citationNote": "研究夏商周三代史时严禁直接引用伪古文二十五篇（如《大禹谟》《胤征》等）；仅研究魏晋以后思想史时可用。"
   },
   {
@@ -570,9 +814,12 @@
     "dynasty": "西周—春秋（汇编）",
     "author": "上古史官（今文二十八篇）",
     "genre": "上古官方文告汇编",
+    "genreCategory": "biannian",
     "verdict": "direct",
     "summary": "中国现存最早的官方文书汇编，其中《周书》等今文二十八篇大多保留西周至春秋时期的原始诰命与历史语言。",
-    "recommendedSources": [],
+    "crossRefs": [
+      { "sourceId": "weigwen-shangshu", "label": "《伪古文尚书》", "relation": "derived" }
+    ],
     "citationNote": "今文二十八篇可直接作为先秦史基本文献引用；注意区分其中的《伪古文尚书》二十五篇，并注意《尧典》等篇战国成书的时代层次。"
   },
   {
@@ -582,9 +829,14 @@
     "dynasty": "明",
     "author": "罗贯中",
     "genre": "历史演义小说",
+    "genreCategory": "weiyanyi",
     "verdict": "avoid",
     "summary": "虽号称“七分实事，三分虚构”，实则大量人物性格、战役细节与情节系元明民间传说与作者艺术虚构，不可作为历史依据。",
-    "recommendedSources": ["《三国志》（含裴松之注）", "《后汉书》", "《资治通鉴》"],
+    "crossRefs": [
+      { "sourceId": "sanguozhi", "label": "《三国志》（含裴松之注）", "relation": "trace" },
+      { "sourceId": "houhanshu", "label": "《后汉书》", "relation": "trace" },
+      { "sourceId": "zizhi-tongjian", "label": "《资治通鉴》", "relation": "trace" }
+    ],
     "citationNote": "严禁在历史学术论文中作为史实依据引用；仅可用于文学史或三国文化传播研究。"
   },
   {
@@ -594,9 +846,15 @@
     "dynasty": "明—清",
     "author": "冯梦龙、蔡元放",
     "genre": "历史演义小说",
+    "genreCategory": "weiyanyi",
     "verdict": "avoid",
     "summary": "根据《左传》《战国策》《史记》等改编而成的通俗长篇历史小说，掺杂大量铺陈与民间附会。",
-    "recommendedSources": ["《左传》", "《国语》", "《战国策》", "《史记》"],
+    "crossRefs": [
+      { "sourceId": "zuozhuan", "label": "《左传》", "relation": "trace" },
+      { "sourceId": "shiji", "label": "《史记》", "relation": "trace" },
+      { "label": "《国语》", "relation": "trace" },
+      { "label": "《战国策》", "relation": "trace" }
+    ],
     "citationNote": "不可作为先秦史参考文献引用，必须回溯《左传》《史记》等先秦汉初典籍。"
   },
   {
@@ -606,9 +864,14 @@
     "dynasty": "清",
     "author": "钱彩",
     "genre": "历史演义小说",
+    "genreCategory": "weiyanyi",
     "verdict": "avoid",
     "summary": "以民间说书为底本演绎的英雄传奇小说，虚构成分极重，与宋金史实多有抵牾。",
-    "recommendedSources": ["《宋史·岳飞传》", "《金佗粹编》", "《建炎以来系年要录》"],
+    "crossRefs": [
+      { "sourceId": "songshi", "label": "《宋史·岳飞传》", "relation": "trace" },
+      { "label": "《金佗粹编》", "relation": "trace" },
+      { "label": "《建炎以来系年要录》", "relation": "trace" }
+    ],
     "citationNote": "不可作为宋史史料引用，考证岳飞及南宋抗金史实须追溯《金佗粹编》与《宋史》。"
   }
 ]

@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Filter, RotateCcw, Search, X } from 'lucide-react';
 import rawSources from './data/sources.json';
-import type { CitationVerdict, HistoricalSource } from './types/source';
+import type {
+  CitationVerdict,
+  GenreCategory,
+  HistoricalSource,
+} from './types/source';
 import { SourceCard } from './components/SourceCard';
 import { Bookshelf } from './components/Bookshelf';
 
@@ -17,15 +21,7 @@ const QUICK_EXAMPLES = [
 ];
 
 type VerdictFilter = 'all' | CitationVerdict;
-type GenreCategory =
-  | 'all'
-  | 'zhengshi'
-  | 'benmo'
-  | 'biannian'
-  | 'zhengshu'
-  | 'leishu'
-  | 'biji'
-  | 'weiyanyi';
+type GenreFilter = 'all' | GenreCategory;
 
 const VERDICT_OPTIONS: { value: VerdictFilter; label: string; dotClass?: string }[] = [
   { value: 'all', label: '全部状态' },
@@ -34,7 +30,7 @@ const VERDICT_OPTIONS: { value: VerdictFilter; label: string; dotClass?: string 
   { value: 'avoid', label: '不可作信史', dotClass: 'bg-[#a6342a]' },
 ];
 
-const GENRE_OPTIONS: { value: GenreCategory; label: string }[] = [
+const GENRE_OPTIONS: { value: GenreFilter; label: string }[] = [
   { value: 'all', label: '全部体例' },
   { value: 'zhengshi', label: '纪传体正史' },
   { value: 'benmo', label: '纪事本末体' },
@@ -45,26 +41,6 @@ const GENRE_OPTIONS: { value: GenreCategory; label: string }[] = [
   { value: 'weiyanyi', label: '伪书 / 演义' },
 ];
 
-function matchGenreCategory(genre: string, category: GenreCategory): boolean {
-  if (category === 'all') return true;
-  switch (category) {
-    case 'zhengshi':
-      return genre.includes('纪传体');
-    case 'benmo':
-      return genre.includes('纪事本末体');
-    case 'biannian':
-      return genre.includes('编年体') || genre.includes('汇编');
-    case 'zhengshu':
-      return genre.includes('政书');
-    case 'leishu':
-      return genre.includes('类书');
-    case 'biji':
-      return genre.includes('方志') || genre.includes('地理') || genre.includes('笔记') || genre.includes('志人小说');
-    case 'weiyanyi':
-      return genre.includes('伪书') || genre.includes('演义');
-  }
-}
-
 function normalizeQuery(input: string): string {
   return input.replace(/[《》\s]/g, '').toLowerCase();
 }
@@ -72,10 +48,10 @@ function normalizeQuery(input: string): string {
 export function App() {
   const [query, setQuery] = useState('');
   const [verdictFilter, setVerdictFilter] = useState<VerdictFilter>('all');
-  const [genreFilter, setGenreFilter] = useState<GenreCategory>('all');
+  const [genreFilter, setGenreFilter] = useState<GenreFilter>('all');
 
-  const availableTitles = useMemo(
-    () => new Set(SOURCES.map((s) => s.title)),
+  const sourceById = useMemo(
+    () => new Map(SOURCES.map((s) => [s.id, s])),
     []
   );
 
@@ -90,7 +66,7 @@ export function App() {
       if (verdictFilter !== 'all' && item.verdict !== verdictFilter) {
         return false;
       }
-      if (!matchGenreCategory(item.genre, genreFilter)) {
+      if (genreFilter !== 'all' && item.genreCategory !== genreFilter) {
         return false;
       }
       if (!normalizedQuery) return true;
@@ -116,10 +92,18 @@ export function App() {
     });
   }, [showResults, verdictFilter, genreFilter, normalizedQuery]);
 
-  const handleSelectBook = (title: string) => {
+  const handleSelectBookTitle = (title: string) => {
     setVerdictFilter('all');
     setGenreFilter('all');
     setQuery(title);
+  };
+
+  const handleSelectSourceById = (sourceId: string) => {
+    const target = sourceById.get(sourceId);
+    if (!target) return;
+    setVerdictFilter('all');
+    setGenreFilter('all');
+    setQuery(target.title);
   };
 
   const resetAll = () => {
@@ -175,7 +159,7 @@ export function App() {
               <button
                 key={title}
                 type="button"
-                onClick={() => handleSelectBook(title)}
+                onClick={() => handleSelectBookTitle(title)}
                 className="rounded-md border border-[#e6dfd3] bg-[#fffdf9] px-2.5 py-1 text-[#5c564e] transition hover:border-[#bcae97] hover:text-[#1f1d1a] cursor-pointer"
               >
                 《{title}》
@@ -219,7 +203,7 @@ export function App() {
             <div className="flex items-center gap-2">
               <select
                 value={genreFilter}
-                onChange={(e) => setGenreFilter(e.target.value as GenreCategory)}
+                onChange={(e) => setGenreFilter(e.target.value as GenreFilter)}
                 aria-label="按体例筛选"
                 className="rounded-lg border border-[#dfd7c9] bg-[#faf8f5] px-2.5 py-1 text-xs text-[#1f1d1a] outline-none transition focus:border-[#9a5b13] cursor-pointer"
               >
@@ -248,7 +232,7 @@ export function App() {
         {/* 书架或筛选/搜索结果 */}
         <section className="mt-8">
           {!showResults ? (
-            <Bookshelf sources={SOURCES} onSelectBook={handleSelectBook} />
+            <Bookshelf sources={SOURCES} onSelectBook={handleSelectBookTitle} />
           ) : results.length > 0 ? (
             <div className="space-y-4">
               <div className="text-xs text-[#766f65]">
@@ -258,8 +242,7 @@ export function App() {
                 <SourceCard
                   key={source.id}
                   source={source}
-                  onSelectTitle={handleSelectBook}
-                  availableTitles={availableTitles}
+                  onSelectSourceById={handleSelectSourceById}
                 />
               ))}
             </div>
