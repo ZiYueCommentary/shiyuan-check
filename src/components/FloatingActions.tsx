@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BookPlus, Check, Copy, Github, X } from 'lucide-react';
 import skillContent from '../../SKILL.md?raw';
 
-const GITHUB_PLACEHOLDER_URL = 'https://github.com/your-username/shiyuan-check';
+const GITHUB_REPO_URL = 'https://github.com/ZiYueCommentary/shiyuan-check';
 
 export function FloatingActions() {
   const [open, setOpen] = useState(false);
@@ -32,7 +32,7 @@ export function FloatingActions() {
         </button>
 
         <a
-          href={GITHUB_PLACEHOLDER_URL}
+          href={GITHUB_REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
           title="GitHub 仓库（占位链接）"
