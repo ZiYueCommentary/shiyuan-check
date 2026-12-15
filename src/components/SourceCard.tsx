@@ -8,8 +8,12 @@ interface SourceCardProps {
   availableTitles: Set<string>;
 }
 
-function stripBookMarks(text: string): string {
-  return text.replace(/[《》]/g, '').trim();
+function extractLookupTitle(text: string): string {
+  return text
+    .replace(/（[^）]*）/g, '')
+    .replace(/[《》]/g, '')
+    .split('·')[0]
+    .trim();
 }
 
 export function SourceCard({ source, onSelectTitle, availableTitles }: SourceCardProps) {
@@ -48,7 +52,7 @@ export function SourceCard({ source, onSelectTitle, availableTitles }: SourceCar
           <div className="text-xs font-medium text-[#766f65]">推荐溯源书目</div>
           <div className="mt-2 flex flex-wrap gap-2">
             {source.recommendedSources.map((item) => {
-              const cleanTitle = stripBookMarks(item);
+              const cleanTitle = extractLookupTitle(item);
               const isClickable = availableTitles.has(cleanTitle);
 
               return isClickable ? (
