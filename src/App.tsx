@@ -8,6 +8,7 @@ import type {
 } from './types/source';
 import { SourceCard } from './components/SourceCard';
 import { Bookshelf } from './components/Bookshelf';
+import { FloatingActions } from './components/FloatingActions';
 
 const SOURCES = rawSources as HistoricalSource[];
 
@@ -269,6 +270,8 @@ export function App() {
       <footer className="border-t border-[#ebe4d8] py-5 text-center text-xs text-[#8c8478]">
         史源鉴 · 仅作历史学与史料学常规引用规范参考
       </footer>
+
+      <FloatingActions />
     </div>
   );
 }
